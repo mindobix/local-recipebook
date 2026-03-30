@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RecipeBook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Confirm Modal -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <h3 id="modal-title"></h3>
+      <p id="modal-message"></p>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn btn-secondary">Cancel</button>
+        <button id="modal-confirm" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-book">&#9998;</span>
+        <span class="logo-text">RecipeBook</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="nav-label">Browse</p>
+        <button class="nav-item active" id="nav-all">
+          <span>&#127968;</span> All Recipes
+        </button>
+        <!-- Dynamic category buttons rendered by renderSidebarCategories() -->
+        <div id="sidebar-categories"></div>
+
+        <p class="nav-label" style="margin-top:16px">Categories</p>
+        <button class="nav-item" id="btn-manage-categories">
+          <span>&#127991;</span> Manage Categories
+        </button>
+
+        <p class="nav-label" style="margin-top:16px">Data</p>
+        <button class="nav-item" id="btn-export">
+          <span>&#8659;</span> Backup
+        </button>
+        <button class="nav-item" id="btn-import-trigger">
+          <span>&#8657;</span> Restore
+        </button>
+        <input type="file" id="import-input" accept=".json" style="display:none">
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none">
+            <circle cx="8.5" cy="8.5" r="5.75" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M13 13l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input type="text" id="search-input" placeholder="Search recipes, ingredients, tags…">
+        </div>
+        <div class="topbar-right">
+          <select id="sort-select" class="sort-select">
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+            <option value="az">A → Z</option>
+            <option value="za">Z → A</option>
+          </select>
+          <button class="btn btn-primary" id="btn-new">+ New Recipe</button>
+        </div>
+      </header>
+
+      <div id="app-content" class="app-content"></div>
+    </main>
+  </div>
+
+  <!-- Load order matters: each file depends on the ones above it -->
+  <script src="js/utils.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/views/home.js"></script>
+  <script src="js/views/detail.js"></script>
+  <script src="js/views/form.js"></script>
+  <script src="js/views/categories.js"></script>
+  <script src="js/backup.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
